@@ -45,6 +45,7 @@ jelvana/
 The `app/` directory uses the Next.js App Router.
 
 It contains:
+
 - Root layout
 - Route pages
 - Global styles
