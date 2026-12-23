@@ -1,5 +1,6 @@
+import type { ApiFailure, ApiMeta, ApiSuccess } from "./types";
 
-function successResponse<T>
+export function successResponse<T>
  (data : T , meta :ApiMeta | null = null )
  : ApiSuccess<T> {
  return{
@@ -12,7 +13,7 @@ function successResponse<T>
 
 
 
-function errorResponse
+export function errorResponse
  (code : string , message : string)
  : ApiFailure{
  return{

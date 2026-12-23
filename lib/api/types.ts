@@ -1,17 +1,17 @@
 // massege for describe about error and code is the codes is wrong
-type ApiError = {
+export type ApiError = {
     code : string ;
     message : string;
 };
 // number of page , 
-type ApiMeta = {
+export type ApiMeta = {
     page : number ;
     limit : number ;
     total : number ;
     totalPages : number;
 };
 /// when the api is success 
-type ApiSuccess<T> = {
+export type ApiSuccess<T> = {
     success : true ;
     error : null;
     data :  T  ; 
@@ -20,7 +20,7 @@ type ApiSuccess<T> = {
 };
 
 // api is fail 
-type ApiFailure = {
+export type ApiFailure = {
     success : false ;
     error : ApiError;
     data :  null  ; 
@@ -29,4 +29,19 @@ type ApiFailure = {
 };
 
 
-type ApiResponse<T> = ApiFailure | ApiSuccess<T>;
+export type CreateUserRequest = {
+    name : string ;
+    email : string ; 
+    password : string ;
+
+};
+
+export type UpdateUserRequest = {
+    name ?: string ; 
+    email?: string ; 
+};
+
+
+
+
+export type ApiResponse<T> = ApiFailure | ApiSuccess<T>; 
