@@ -29,7 +29,7 @@ export type ApiFailure = {
     data : null ;
     success : false ; 
     error : ApiError ; 
-    meta :  null;
+    meta ?:  null;
     
 };
 

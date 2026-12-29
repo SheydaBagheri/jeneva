@@ -10,8 +10,7 @@ export default function NotFound() {
       </p>
 
       <a
-        href="/"
-        className="rounded-lg bg-primary px-5 py-2.5 text-primary-foreground transition-opacity hover:opacity-90"
+      href="#"
       >
         بازگشت به صفحه اصلی
       </a>
