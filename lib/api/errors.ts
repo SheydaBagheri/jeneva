@@ -1,29 +1,36 @@
-import type{ApiFailure } from "./types";
 
-export function normalizeError(error: unknown , status?:number): ApiFailure {
-  if(status!== undefined){
-      return {
-    success: false,
-    data: null,
-    error: {
-      message: getErrorMessage(status),
-      code: `HTTP_${status}`,
-    },}
-  } if (error instanceof Error) {
-        if(error.name === "AbortError"){
-          if (error.name === "AbortError"){
+import type { ApiFailure } from "./types";
+
+export function normalizeError(
+  error: unknown,
+  status?: number
+): ApiFailure {
+  if (status !== undefined) {
     return {
-    success: false,
-    data: null,
-    error: {
-      message: error.message,
-      code: `HTTP_${status}`,
-    },
-
-          }
-   }
+      success: false,
+      data: null,
+      error: {
+        message: getErrorMessage(status),
+        code: `HTTP_${status}`,
+      },
+      meta: null,
+    };
   }
-  return {
+
+  if (error instanceof Error) {
+    if (error.name === "AbortError") {
+      return {
+        success: false,
+        data: null,
+        error: {
+          message: error.message,
+          code: "REQUEST_ABORTED",
+        },
+        meta: null,
+      };
+    }
+
+    return {
       success: false,
       data: null,
       error: {
@@ -32,8 +39,9 @@ export function normalizeError(error: unknown , status?:number): ApiFailure {
       },
       meta: null,
     };
+  }
 
-    return {
+  return {
     success: false,
     data: null,
     error: {
@@ -41,32 +49,27 @@ export function normalizeError(error: unknown , status?:number): ApiFailure {
       code: "UNKNOWN_ERROR",
     },
     meta: null,
-  }; 
+  };
+}
 
-  } 
+export function getErrorMessage(status: number): string {
+  switch (status) {
+    case 400:
+      return "Bad Request";
 
-};
+    case 401:
+      return "Unauthorized";
 
+    case 403:
+      return "Forbidden";
 
-export function getErrorMessage(status:number):string{
-    switch(status){
-         case 400:
-    return "Bad Request";
+    case 404:
+      return "Resource not found";
 
-  case 401:
-    return "Unauthorized";
+    case 500:
+      return "Internal Server Error";
 
-  case 403:
-    return "Forbidden";
-
-  case 404:
-    return "Resource not found";
-
-  case 500:
-    return "Internal Server Error";
-
-  default:
-    return "Something went wrong";
-    };
-
-};
+    default:
+      return "Something went wrong";
+  }
+}
